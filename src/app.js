@@ -271,7 +271,7 @@ passwordForm.addEventListener('submit', async (e) => {
         await initializeApp();
     } else {
         console.log(authResult.message);
-        document.getElementById('password-error').textContent = "Invalid Password!";
+        document.getElementById('password-error').textContent = "¡Contraseña incorrecta!";
     }
 });
 

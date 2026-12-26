@@ -142,7 +142,7 @@ export const renderSettingsPanel = () => {
         imageRow.className = 'control-row';
         const imageLabel = document.createElement('label');
         imageLabel.setAttribute('for', `image${piece.slot}`);
-        imageLabel.textContent = 'Image';
+        imageLabel.textContent = 'Imagen';
         const imageSelect = document.createElement('select');
         imageSelect.id = `image${piece.slot}`;
         imageSelect.dataset.slot = piece.slot;
@@ -159,7 +159,7 @@ export const renderSettingsPanel = () => {
 
         const reviveBtn = document.createElement('button');
         reviveBtn.className = 'revive-btn';
-        reviveBtn.textContent = 'Revive';
+        reviveBtn.textContent = 'Revivir';
         reviveBtn.addEventListener('click', async () => {
             const result = revivePiece(piece);
             if (!result || result.blocked) return;
@@ -465,12 +465,12 @@ export const renderRandomizerPanel = () => {
     const intMax = randInput('Max', 8);
     const intResult = randResult();
     randomizerPanel.appendChild(randRow(
-        'Random Int',
+        'Número al azar',
         intMin, intMax,
-        randBtn('Generate', () => {
+        randBtn('Sortear', () => {
             const min = parseInt(intMin.value) || 0;
             const max = parseInt(intMax.value) || 0;
-            intResult.textContent = min > max ? 'Invalid' : randInt(min, max);
+            intResult.textContent = min > max ? 'No válido' : randInt(min, max);
         }),
         intResult,
     ));
@@ -478,8 +478,8 @@ export const renderRandomizerPanel = () => {
     // Random Square
     const sqResult = randResult();
     randomizerPanel.appendChild(randRow(
-        'Random Square',
-        randBtn('Generate', () => {
+        'Casilla al azar',
+        randBtn('Sortear', () => {
             const col = randInt(0, 7);
             const row = randInt(0, 7);
             sqResult.textContent = toNotation(col, row);
@@ -491,10 +491,10 @@ export const renderRandomizerPanel = () => {
     // Random Empty Square
     const emptySqResult = randResult();
     randomizerPanel.appendChild(randRow(
-        'Random Empty Square',
-        randBtn('Generate', () => {
+        'Casilla vacía al azar',
+        randBtn('Sortear', () => {
             const sq = randItem(getEmptySquares());
-            emptySqResult.textContent = sq ? toNotation(sq.col, sq.row) : 'None found';
+            emptySqResult.textContent = sq ? toNotation(sq.col, sq.row) : 'No hay';
             if (sq) showHighlight(sq.col, sq.row);
         }),
         emptySqResult,
@@ -505,10 +505,10 @@ export const renderRandomizerPanel = () => {
     // Random Piece (any team)
     const anyPieceResult = randResult();
     randomizerPanel.appendChild(randRow(
-        'Random Piece',
-        randBtn('Generate', () => {
+        'Pieza al azar',
+        randBtn('Sortear', () => {
             const p = randItem(getAlivePieces());
-            anyPieceResult.textContent = p ? `${p.label} (${p.notation})` : 'None found';
+            anyPieceResult.textContent = p ? `${p.label} (${p.notation})` : 'No hay';
             if (p) showHighlight(p.position.col, p.position.row);
         }),
         anyPieceResult,
@@ -517,10 +517,10 @@ export const renderRandomizerPanel = () => {
     // Random White Piece
     const whitePieceResult = randResult();
     randomizerPanel.appendChild(randRow(
-        'Random White Piece',
-        randBtn('Generate', () => {
+        'Pieza blanca al azar',
+        randBtn('Sortear', () => {
             const p = randItem(getAlivePieces('white'));
-            whitePieceResult.textContent = p ? `${p.label} (${p.notation})` : 'None found';
+            whitePieceResult.textContent = p ? `${p.label} (${p.notation})` : 'No hay';
             if (p) showHighlight(p.position.col, p.position.row);
         }),
         whitePieceResult,
@@ -529,10 +529,10 @@ export const renderRandomizerPanel = () => {
     // Random Black Piece
     const blackPieceResult = randResult();
     randomizerPanel.appendChild(randRow(
-        'Random Black Piece',
-        randBtn('Generate', () => {
+        'Pieza negra al azar',
+        randBtn('Sortear', () => {
             const p = randItem(getAlivePieces('black'));
-            blackPieceResult.textContent = p ? `${p.label} (${p.notation})` : 'None found';
+            blackPieceResult.textContent = p ? `${p.label} (${p.notation})` : 'No hay';
             if (p) showHighlight(p.position.col, p.position.row);
         }),
         blackPieceResult,
@@ -542,23 +542,24 @@ export const renderRandomizerPanel = () => {
 
     // Random piece by type (Pawn, Rook, Knight, Bishop)
     const pieceTypes = ['Pawn', 'Rook', 'Knight', 'Bishop'];
+    const ES = { Pawn: 'Peón', Rook: 'Torre', Knight: 'Caballo', Bishop: 'Alfil' };
     pieceTypes.forEach(type => {
         const result = randResult();
         randomizerPanel.appendChild(randRow(
-            `${type}`,
-            randBtn(`Random ${type}`, () => {
+            ES[type],
+            randBtn(`${ES[type]} al azar`, () => {
                 const p = randItem(getAlivePieces(null, type));
-                result.textContent = p ? `${p.label} (${p.notation})` : 'None found';
+                result.textContent = p ? `${p.label} (${p.notation})` : 'No hay';
                 if (p) showHighlight(p.position.col, p.position.row);
             }),
-            randBtn(`White ${type}`, () => {
+            randBtn(`${ES[type]} (blancas)`, () => {
                 const p = randItem(getAlivePieces('white', type));
-                result.textContent = p ? `${p.label} (${p.notation})` : 'None found';
+                result.textContent = p ? `${p.label} (${p.notation})` : 'No hay';
                 if (p) showHighlight(p.position.col, p.position.row);
             }),
-            randBtn(`Black ${type}`, () => {
+            randBtn(`${ES[type]} (negras)`, () => {
                 const p = randItem(getAlivePieces('black', type));
-                result.textContent = p ? `${p.label} (${p.notation})` : 'None found';
+                result.textContent = p ? `${p.label} (${p.notation})` : 'No hay';
                 if (p) showHighlight(p.position.col, p.position.row);
             }),
             result,
@@ -580,6 +581,11 @@ export const dismissPieceContextMenu = () => {
     pieceContextMenu.innerHTML = '';
 };
 
+const OPCIONES = {
+    frozen: 'congelada', immortal: 'inmortal', pawn_moveset: 'mueve como peón', king_moveset: 'mueve como rey',
+    queen_moveset: 'mueve como reina', soul_link: 'almas unidas', on_ice: 'sobre hielo', blocked: 'bloqueada',
+};
+
 export const showContextMenu = (clientX, clientY, square, piece) => {
     dismissPieceContextMenu();
 
@@ -595,7 +601,7 @@ export const showContextMenu = (clientX, clientY, square, piece) => {
 
     const captureOption = document.createElement('div');
     captureOption.className = 'context-menu-option context-menu-capture';
-    captureOption.textContent = '\u2620\uFE0F Capture';
+    captureOption.textContent = '\u2620\uFE0F Capturar';
     captureOption.addEventListener('click', async () => {
         dismissPieceContextMenu();
         capturePiece(piece);
@@ -617,7 +623,7 @@ export const showContextMenu = (clientX, clientY, square, piece) => {
 
     const removeBtn = document.createElement('div');
     removeBtn.className = 'context-menu-option context-menu-emoji-remove';
-    removeBtn.textContent = 'Remove All';
+    removeBtn.textContent = 'Quitar todo';
     removeBtn.addEventListener('click', async () => {
         dismissPieceContextMenu();
         piece.emojis = [];
@@ -630,7 +636,7 @@ export const showContextMenu = (clientX, clientY, square, piece) => {
     PIECE_STATUS_OPTIONS.forEach(option => {
         const emojiBtn = document.createElement('div');
         emojiBtn.className = 'context-menu-option';
-        emojiBtn.textContent = `${option.emoji}  ${option.name}`;
+        emojiBtn.textContent = `${option.emoji}  ${OPCIONES[option.name] || option.name}`;
         emojiBtn.addEventListener('click', async () => {
             dismissPieceContextMenu();
             if (piece.emojis.length >= MAX_PIECE_EMOJIS) return;
@@ -650,7 +656,7 @@ export const showContextMenu = (clientX, clientY, square, piece) => {
 
     const boardHeader = document.createElement('div');
     boardHeader.className = 'context-menu-header';
-    boardHeader.textContent = `Board (${toNotation(square.col, square.row)})`;
+    boardHeader.textContent = `Casilla (${toNotation(square.col, square.row)})`;
     pieceContextMenu.appendChild(boardHeader);
 
     const boardEffectsList = document.createElement('div');
@@ -658,7 +664,7 @@ export const showContextMenu = (clientX, clientY, square, piece) => {
 
     const boardRemoveBtn = document.createElement('div');
     boardRemoveBtn.className = 'context-menu-option context-menu-emoji-remove';
-    boardRemoveBtn.textContent = 'Remove All';
+    boardRemoveBtn.textContent = 'Quitar todo';
     boardRemoveBtn.addEventListener('click', async () => {
         dismissPieceContextMenu();
         const key = `${square.col},${square.row}`;
@@ -672,7 +678,7 @@ export const showContextMenu = (clientX, clientY, square, piece) => {
     BOARD_EFFECT_OPTIONS.forEach(option => {
         const effectBtn = document.createElement('div');
         effectBtn.className = 'context-menu-option';
-        effectBtn.textContent = `${option.emoji}  ${option.name}`;
+        effectBtn.textContent = `${option.emoji}  ${OPCIONES[option.name] || option.name}`;
         effectBtn.addEventListener('click', async () => {
             dismissPieceContextMenu();
             const key = `${square.col},${square.row}`;
@@ -736,7 +742,7 @@ export function updateTitleVisuals(currentPlayer, userId = "") {
     const isFlipped = titleCard.classList.contains("flip");
     const hiddenFace = isFlipped ? front : back;
 
-    hiddenFace.textContent = isWhiteTurn ? "White Turn" : "Black Turn";
+    hiddenFace.textContent = isWhiteTurn ? "Juegan blancas" : "Juegan negras";
     hiddenFace.classList.remove("white-turn", "black-turn");
     hiddenFace.classList.add(isWhiteTurn ? "white-turn" : "black-turn");
 
@@ -768,7 +774,7 @@ export function renderTurnUpdate({ newTurnState, playerChanged, ruleJustExpired,
     }
 
     const nextNewRulesText = document.getElementById('next-turn-with-new-rules');
-    nextNewRulesText.textContent = `New Rules In ${(newTurnState.nextTurnWithNewRules - newTurnState.currentTurn)} Turns`;
+    nextNewRulesText.textContent = `Reglas nuevas en ${(newTurnState.nextTurnWithNewRules - newTurnState.currentTurn)} turnos`;
     
     if (ruleJustExpired) {
         playRuleExpiredSound();
@@ -798,7 +804,7 @@ export function renderTurnUpdate({ newTurnState, playerChanged, ruleJustExpired,
             newRuleEl.append(nextDescription)
             const nextDuration = document.createElement('p');
             nextDuration.classList.add('current-rule-duration');
-            nextDuration.textContent = `Turns Left: ${nextRule.turnsLeft}`;
+            nextDuration.textContent = `Turnos restantes: ${nextRule.turnsLeft}`;
             newRuleEl.append(nextDuration);
             currentRulesEl.append(newRuleEl);
         }
@@ -837,9 +843,9 @@ export function renderTurnUpdate({ newTurnState, playerChanged, ruleJustExpired,
             const nextDuration = document.createElement('p');
             nextDuration.classList.add('new-rule-duration');
             if (nextRule.isInstant) {
-                nextDuration.textContent = `Instant`;
+                nextDuration.textContent = `Instantánea`;
             } else {
-                nextDuration.textContent = `${nextRule.turnsLeft} Turns`;
+                nextDuration.textContent = `${nextRule.turnsLeft} turnos`;
             }            
             newRuleCard.append(nextDuration);
 
